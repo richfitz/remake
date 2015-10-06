@@ -59,7 +59,7 @@ download_from_remake_target <- function(target, store, quiet=NULL) {
 ## is an https:// url.
 download_file <- function(url, dest, quiet, ...) {
   tmp <- tempfile()
-  status <- downloader::download(url, tmp, quiet=quiet)
+  status <- downloader::download(url, tmp, quiet=quiet, mode="wb")
   if (status != 0) {
     stop("Download failed with code ", status)
   }
