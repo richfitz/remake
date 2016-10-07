@@ -71,10 +71,9 @@ binding_manager <- R6Class(
       self$envir <- envir
     },
 
-    create_bindings=function(filename) {
+    create_bindings=function(filename, type = c("source", "target")) {
       obj <- remake(filename)
-      self$set_bindings("source", obj)
-      self$set_bindings("target", obj)
+      invisible(lapply(type, self$set_bindings, obj = obj))
     },
 
     delete_bindings=function(filename) {

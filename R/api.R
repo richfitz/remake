@@ -110,14 +110,15 @@ install_missing_packages <- function(remake_file="remake.yml",
 ##' @title Load remake bindings into the global environment
 ##' @param remake_file Name of the remakefile to read.  By default
 ##' \code{"remake.yml"}.
+##' @param type Type of bindings to create, can be \code{"source"} or
+##' \code{"target"} or both
 ##' @export
-create_bindings <- function(remake_file="remake.yml") {
+create_bindings <- function(remake_file="remake.yml", type=c("source", "target")) {
+  type <- match.arg(type, several.ok = TRUE)
+
   ## TODO: Are these really the best names?  They're explicit, but
   ## they're not very pleasant.
-  ##
-  ## TODO: Option to just set up the source ones so that things can be
-  ## run easily.
-  global_active_bindings$create_bindings(remake_file)
+  global_active_bindings$create_bindings(remake_file, type)
 }
 ##' @export
 ##' @rdname create_bindings
