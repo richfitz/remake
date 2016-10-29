@@ -1,0 +1,16 @@
+sources: code.R
+# packages: MASS
+
+targets:
+  all:
+    depends:
+      plot.pdf
+
+  plot.pdf: # Change the title and rerun remake::make() to see what remake does.
+    command:
+      produce_plot(data = my_data, title = I("Plot title")) # Use I() for character arguments.
+    plot: TRUE
+
+  my_data:
+    command:
+      get_data()
