@@ -24,6 +24,7 @@ example_remake = function(example = list_examples_remake(), verbose = TRUE, clea
     clean_example_remake(example = example, verbose = verbose)
     return(invisible())
   }
+  if(verbose) cat("Creating example: ", example, "\n", sep = "")
   dir <- system.file(example_dir, package = "remake")
   for(file in list.files(dir)){
     path <- system.file(example_dir, file, package = "remake")
@@ -32,9 +33,9 @@ example_remake = function(example = list_examples_remake(), verbose = TRUE, clea
     file.copy(from = path, to = getwd(), recursive = TRUE)
   }
   if(verbose){
-    cat("Wrote files: ", paste0(list.files(dir), collapse = ", "), ".\n", sep = "")
+    cat("Wrote files: ", paste0(list.files(dir), collapse = ", "), "\n", sep = "")
     cat("To run the example, open an R session and enter remake::make().\n")
-    cat("")
+    cat("Done.\n")
   }
 }
 
@@ -49,17 +50,19 @@ example_remake = function(example = list_examples_remake(), verbose = TRUE, clea
 #' run \code{\link{list_examples_remake}}.
 #' @param verbose \code{TRUE}/\code{FALSE} option to be verbose
 clean_example_remake = function(example = list_examples_remake(), verbose = TRUE){
+  if(verbose) cat("Cleaning up example: ", example, "\n", sep = "")
   example_dir <- file.path("examples", match.arg(example))
   dir <- system.file(example_dir, package = "remake")
   if(file.exists("remake.yml")){
+    if(verbose) cat("Running make(\"clean\", verbose = FALSE).\n")
     remake::make("clean", verbose = FALSE)
-    if(verbose) cat("Ran make(\"clean\", verbose = FALSE).\n")
   }
   files <- c(".remake", list.files(dir))
   files <- files[file.exists(files)]
   unlink(files, recursive = TRUE)
-  if(verbose){
-    cat("Cleaned up example ", example, ".\n", sep = "")
-    if(length(files)) cat("Removed files and folders: ", paste0(files, collapse = ", "), ".\n", sep = "")
+  if(verbose){ 
+    if(length(files)) 
+      cat("Removed files and folders: ", paste0(files, collapse = ", "), ".\n", sep = "")
+    cat("Done.\n")
   }
 }

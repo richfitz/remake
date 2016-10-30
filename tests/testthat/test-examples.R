@@ -16,8 +16,8 @@ test_that("Functions to manage remake examples work properly", {
     setwd(dir)
     expect_no_files()
     nonsense = "alskdjfoijpaskjdfhasdhflkajhsdfkahdfkdsjf"
-    expect_error(example_remake(nonsense))
-    expect_error(clean_example_remake(nonsense))
+    expect_error(example_remake(nonsense, verbose = F))
+    expect_error(clean_example_remake(nonsense, verbose = F))
     expect_no_files()
     expect_silent(example_remake(verbose = F))
     expect_silent(example_remake(verbose = F, clean = T))
