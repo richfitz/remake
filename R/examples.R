@@ -29,12 +29,11 @@ example_remake = function(example = list_examples_remake(), verbose = TRUE, clea
     path <- system.file(example_dir, file, package = "remake")
     if (!file.exists(path)) stop("File ", file, 
       " is missing from installed package remake.", call.=FALSE)
-    contents <- readLines(path)
-    write(contents, file)
+    file.copy(from = path, to = getwd(), recursive = TRUE)
   }
   if(verbose){
     cat("Wrote files: ", paste0(list.files(dir), collapse = ", "), ".\n", sep = "")
-    cat("To run the example, open an R session and enter remake::make.\n")
+    cat("To run the example, open an R session and enter remake::make().\n")
     cat("")
   }
 }
