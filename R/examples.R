@@ -4,7 +4,7 @@
 #' @export
 #' @return a character vector of the names of all the remake examples.
 list_examples_remake = function(){
-  list.files(system.file("examples", package = "remake"))
+  list.dirs(system.file("examples", package = "remake"), full.names = FALSE, recursive = FALSE)
 }
 
 #' @title Function \code{example_remake}
