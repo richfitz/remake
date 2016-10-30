@@ -4,24 +4,19 @@
 \alias{example_remake}
 \title{Function \code{example_remake}}
 \usage{
-example_remake(example = list_examples_remake(), verbose = TRUE,
-  clean = FALSE)
+example_remake(example = list_examples_remake(), verbose = TRUE)
 }
 \arguments{
-\item{example}{name of example. To see all the possible values, 
+\item{example}{name of the example. To see all the available example names, 
 run \code{\link{list_examples_remake}}.}
 
 \item{verbose}{\code{TRUE}/\code{FALSE} option to be verbose}
-
-\item{clean}{\code{TRUE}/\code{FALSE} option. If \code{TRUE},
-the example files and the \code{.remake} \code{storr} cache
-are cleaned up rather than written.}
 }
 \description{
-Write files for a remake example.
+Copy a remake example to the current working directory.
 To see the names of all the examples, run \code{\link{list_examples_remake}}.
 }
 \seealso{
-\code{\link{list_examples_remake}}, \code{\link{clean_example_remake}}, \code{\link{make}}
+\code{\link{list_examples_remake}}, \code{\link{make}}
 }
 

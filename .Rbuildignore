@@ -9,3 +9,5 @@ tests/testthat/.remake
 ^.*\.Rproj$
 ^\.Rproj\.user$
 .DS_Store
+.Rapp.history
+

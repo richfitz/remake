@@ -7,12 +7,12 @@
 list_examples_remake()
 }
 \value{
-a character vector of the names of all the remake examples.
+a names of all the remake examples.
 }
 \description{
-Return a character vector of the names of all the remake examples.
+Return the names of all the remake examples.
 }
 \seealso{
-\code{\link{example_remake}}, \code{\link{clean_example_remake}}, \code{\link{make}}
+\code{\link{example_remake}}, \code{\link{make}}
 }
 
