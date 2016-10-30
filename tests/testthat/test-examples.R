@@ -7,13 +7,11 @@ test_that("Functions to manage remake examples work properly", {
   nonsense = "alskdjfoijpaskjdfhasdhflkajhsdfkahdfkdsjf"
   expect_error(example_remake(nonsense, verbose = F))
   for(example in list_examples_remake()){
-    expect_silent(example_remake("quickstart", verbose = F))
-    expect_error(example_remake("quickstart", verbose = F))
-    unlink("quickstart", recursive = TRUE)
-    expect_output(example_remake("quickstart"))
-    setwd("quickstart")
+    expect_silent(example_remake(example))
+    expect_error(example_remake(example))
+    setwd(example)
     make(verbose = F)
     setwd("..")
-    unlink("quickstart", recursive = TRUE)
+    unlink(example, recursive = TRUE)
   }
 })

@@ -5,18 +5,13 @@
 #' @export
 #' @param example name of the example. To see all the available example names, 
 #' run \code{\link{list_examples_remake}}.
-#' @param verbose \code{TRUE}/\code{FALSE} option to be verbose
-example_remake = function(example = list_examples_remake(), verbose = TRUE){
+example_remake = function(example = list_examples_remake()){
   example <- match.arg(example)
-  if(verbose) cat("Creating example: ", example, "\n", sep = "")
   dir <- system.file(file.path("examples", example), package = "remake")
   if(file.exists(example)) 
     stop("There is already a file or folder named ", example, ".", sep = "")
   file.copy(from = dir, to = getwd(), recursive = TRUE)
-  if(verbose){
-    cat("Wrote example: ", paste0(list.files(dir), collapse = ", "), "\n", sep = "")
-    cat("To run the example, open an R session in", dir, "and enter remake::make().\n")
-  }
+  invisible()
 }
 
 #' @title Function \code{list_examples_remake}

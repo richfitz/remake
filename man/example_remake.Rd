@@ -4,13 +4,11 @@
 \alias{example_remake}
 \title{Function \code{example_remake}}
 \usage{
-example_remake(example = list_examples_remake(), verbose = TRUE)
+example_remake(example = list_examples_remake())
 }
 \arguments{
 \item{example}{name of the example. To see all the available example names, 
 run \code{\link{list_examples_remake}}.}
-
-\item{verbose}{\code{TRUE}/\code{FALSE} option to be verbose}
 }
 \description{
 Copy a remake example to the current working directory.
