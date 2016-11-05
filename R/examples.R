@@ -7,7 +7,7 @@
 #' run \code{\link{list_examples_remake}}.
 example_remake = function(example = list_examples_remake()){
   example <- match.arg(example)
-  dir <- system.file(file.path("examples", example), package = "remake")
+  dir <- system.file(file.path("examples", example), package = "remake", mustWork = TRUE)
   if(file.exists(example)) 
     stop("There is already a file or folder named ", example, ".", sep = "")
   file.copy(from = dir, to = getwd(), recursive = TRUE)
