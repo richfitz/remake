@@ -5,13 +5,16 @@
 \alias{delete_bindings}
 \title{Load remake bindings into the global environment}
 \usage{
-create_bindings(remake_file = "remake.yml")
+create_bindings(remake_file = "remake.yml", type = c("source", "target"))
 
 delete_bindings(remake_file = "remake.yml")
 }
 \arguments{
 \item{remake_file}{Name of the remakefile to read.  By default
 \code{"remake.yml"}.}
+
+\item{type}{Type of bindings to create, can be \code{"source"} or
+\code{"target"} or both}
 }
 \description{
 Load bindings from \code{remake} into the global environment
