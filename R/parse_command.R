@@ -203,7 +203,17 @@ target_infer_type <- function(name, dat, file_extensions) {
   type
 }
 
-target_is_file <- function(x, file_extensions) {
+##' Uses heuristics to determine if the target is a file or an R object.
+##' Currently, these heuristics are independent of the remake project.
+##' @title Is the target a file?
+##' @param x A character vector of target names
+##' @param file_extensions A character vector of known file extensions, or `NULL`
+##'   to use the default [file_extensions()]
+##' @return A named logical vector of the same length as `x`
+##' @export
+##' @examples
+##' target_is_file(c("a", "b/c", "d.txt"))
+target_is_file <- function(x, file_extensions = NULL) {
   is_file <- grepl("/", x, fixed=TRUE)
   check <- !is_file
   if (any(check)) {
