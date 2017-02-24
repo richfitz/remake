@@ -1,7 +1,8 @@
 Package: remake
-Title: Make-like build management
+Title: Make-Like Build Management
 Version: 0.3.0
-Authors@R: "Rich FitzJohn <rich.fitzjohn@gmail.com> [aut, cre]"
+Authors@R: person(family = "FitzJohn", given = "Rich", 
+    email = "rich.fitzjohn@gmail.com", role = c("aut", "cre"))
 Description: Make-like build management in R.  The idea is to have
     some sort of declarative programming to build analysis pipelines,
     without having to use/install make.
@@ -21,4 +22,4 @@ Suggests:
     devtools,
     knitr,
     testthat
-RoxygenNote: 5.0.1.9000
+RoxygenNote: 5.0.1

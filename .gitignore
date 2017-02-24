@@ -4,3 +4,6 @@ docker/
 TODO.md
 Rplots.pdf
 .Rproj.user
+.DS_Store
+.Rapp.history
+
