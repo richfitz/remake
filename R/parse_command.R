@@ -212,5 +212,6 @@ target_is_file <- function(x, file_extensions) {
     }
     is_file[check] <- tolower(file_extension(x[check])) %in% file_extensions
   }
+  names(is_file) <- x
   is_file
 }
