@@ -93,7 +93,7 @@ abbreviate <- function(str, width, cutoff="...") {
   if (nc <= width) {
     str
   } else if (width < nchar(cutoff)) {
-    character(0)
+    ""
   } else {
     w <- nchar(cutoff)
     paste0(substr(str, 1, width - w), cutoff)
@@ -431,4 +431,11 @@ mix_cols <- function(cols, col2, p) {
   m2 <- col2rgb(rep(col2, length.out=length(cols)))
   m3 <- (m * p + m2 * (1-p))/255
   rgb(m3[1, ], m3[2, ], m3[3, ])
+}
+
+stop_if_duplicated <- function(x, message) {
+  if (anyDuplicated(x)) {
+    stop(message, ": ", paste(unique(duplicated(x)), collapse = ", "),
+         call. = FALSE)
+  }
 }
