@@ -565,6 +565,8 @@ target_build <- function(target, store, quiet=NULL) {
 }
 
 target_run <- function(target, store, quiet=NULL) {
+  set.seed(20170113L)
+
   if (is.null(target$rule)) {
     return()
   } else if (inherits(target, "target_knitr")) {

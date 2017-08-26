@@ -1,0 +1,3 @@
+targets:
+  random_numbers:
+    command: runif(I(10))

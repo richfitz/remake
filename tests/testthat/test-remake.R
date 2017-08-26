@@ -241,3 +241,12 @@ test_that("Return values for multiple targets", {
   ret <- make(c("data.csv", "processed"))
   expect_equal(ret, ret_processed)
 })
+
+test_that("Setting random seed (#106)", {
+  cleanup()
+  random_numbers <- make("random_numbers", remake_file = "seed.yml")
+
+  expect_identical(make("random_numbers", remake_file = "seed.yml"), random_numbers)
+  cleanup()
+  expect_identical(make("random_numbers", remake_file = "seed.yml"), random_numbers)
+})
