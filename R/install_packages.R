@@ -89,7 +89,7 @@ install_packages_cran <- function(packages, instructions=FALSE) {
     return(character(0))
   }
   if (instructions) {
-    sprintf("install.packages(%s)",
+    sprintf("install.packages(c(%s))",
             paste(dquote(packages), collapse=", "))
   } else {
     ## This is super annoying but means that we'll hopefully get
