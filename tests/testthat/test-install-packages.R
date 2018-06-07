@@ -15,7 +15,7 @@ test_that("sources", {
 
 test_that("install_packages", {
   extras <- read_remake_packages("remake_sources.yml")
-  cmp_devtools_cran <- 'install.packages("devtools")'
+  cmp_devtools_cran <- 'install.packages(c("devtools"))'
   expect_equal(install_packages("devtools", TRUE, FALSE, extras),
                cmp_devtools_cran)
   expect_equal(install_packages("sowsear", TRUE, FALSE, extras),
@@ -57,7 +57,7 @@ test_that("loading a remakefile with a missing package", {
   cleanup()
   obj <- suppressWarnings(remake("remake_missing_package.yml"))
   expect_error(.remake_initialize_packages(obj),
-               'install.packages("nosuchpackage")', fixed=TRUE)
+               'install.packages(c("nosuchpackage"))', fixed=TRUE)
 
   skip_unless_set("REMAKE_TEST_INSTALL_PACKAGES")
   expect_warning(m <- remake("remake_missing_package.yml", allow_cache=FALSE),
